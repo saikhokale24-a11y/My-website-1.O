@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taj Mahal – A Monument of Eternal Love</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ivory:    #f5f0e8;
+      --cream:    #ede5d0;
+      --gold:     #c8a96e;
+      --gold-lt:  #e0c88a;
+      --brown:    #7a5c3a;
+      --dark:     #2a1f14;
+      --muted:    #6b5b45;
+      --white:    #fdfaf4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--dark);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, #1a120a 0%, #3b2910 40%, #5c3d1e 100%);
+      text-align: center;
+      padding: 70px 20px 60px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 120%, rgba(200,169,110,.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-ornament {
+      font-size: 1.1rem;
+      letter-spacing: .35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: .85;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: 1.15;
+    }
+    .hero h1 span { color: var(--gold-lt); }
+    .hero-sub {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      color: var(--cream);
+      opacity: .9;
+    }
+    .gold-rule {
+      width: 80px;
+      height: 2px;
+      background: var(--gold);
+      margin: 22px auto 0;
+      border: none;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── IMAGE GALLERY ── */
+    .gallery-section {
+      background: var(--cream);
+      padding: 54px 0;
+      border-top: 1px solid rgba(200,169,110,.3);
+      border-bottom: 1px solid rgba(200,169,110,.3);
+    }
+    .gallery-label {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: .78rem;
+      letter-spacing: .3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      align-items: center;
+    }
+    .gallery-item {
+      width: 100%;
+      max-width: 760px;
+      background: var(--white);
+      border: 1px solid rgba(200,169,110,.35);
+      padding: 10px 10px 14px;
+      box-shadow: 0 6px 28px rgba(42,31,20,.12);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(42,31,20,.18);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+    .img-caption {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: .92rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* ── CONTENT SECTIONS ── */
+    .content-section {
+      padding: 60px 0;
+      border-bottom: 1px solid rgba(200,169,110,.2);
+    }
+    .section-tag {
+      font-family: 'Cinzel', serif;
+      font-size: .72rem;
+      letter-spacing: .32em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .content-section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .content-section p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2vw, 1.18rem);
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    /* ── FACTS BOX ── */
+    .facts-section {
+      padding: 60px 0;
+    }
+    .facts-section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 28px;
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .fact-card {
+      background: var(--white);
+      border-left: 3px solid var(--gold);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(42,31,20,.07);
+    }
+    .fact-card::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: .65rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .fact-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(160deg, #1a120a 0%, #3b2910 100%);
+      text-align: center;
+      padding: 38px 20px;
+    }
+    footer p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--cream);
+      opacity: .85;
+      margin-bottom: 6px;
+    }
+    footer .submitted-by {
+      font-family: 'Cinzel', serif;
+      font-size: .78rem;
+      letter-spacing: .25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 14px;
+    }
+    footer hr {
+      border: none;
+      border-top: 1px solid rgba(200,169,110,.3);
+      width: 120px;
+      margin: 16px auto;
+    }
+
+    @media (max-width: 520px) {
+      .gallery-item img { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-ornament">World Heritage Site &nbsp;·&nbsp; Agra, India</p>
+    <h1>The <span>Taj Mahal</span></h1>
+    <p class="hero-sub">"A teardrop on the cheek of eternity" — Rabindranath Tagore</p>
+    <hr class="gold-rule"/>
+  </header>
+
+  <!-- IMAGE GALLERY -->
+  <section class="gallery-section">
+    <div class="container">
+      <p class="gallery-label">Gallery</p>
+      <div class="gallery">
+
+        <div class="gallery-item">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStKfKCwwW86SjNq1H7Zk1yZRq4OpdudMtkdCJMTjB_gg&s=10"
+            alt="Taj Mahal front view with reflecting pool"
+          />
+          <p class="img-caption">The iconic southern façade reflected in the central hauz (pool) — Agra, Uttar Pradesh</p>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKF-rWoxn8vKryDPvVmauZTAdHwtJXru7v1NN27fQuINs-tp2QGDT0N8k&s=10"
+            alt="Taj Mahal at sunrise with soft golden light"
+          />
+          <p class="img-caption">At dawn, the white marble blushes gold — a daily metamorphosis that captivated Mughal emperors</p>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDc-_PfxD5EFaCq5GvEGfvXkWqL18wlLa6YzeFsGt03pUEV_sU8LiK7ke4&s=10"
+            alt="Taj Mahal aerial perspective showing the full complex"
+          />
+          <p class="img-caption">The full complex — the main mausoleum, four minarets, mosque, guest house, and the Charbagh garden</p>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmYOBQWeMR_grP9Rhmo_piH2ujYYPRsHDdqLvDnz9lXqUcSnXhs1gJ2Og&s=10"
+            alt="Taj Mahal close-up architectural detail"
+          />
+          <p class="img-caption">Exquisite marble inlay work — 28 types of precious stones adorn the walls in intricate floral patterns</p>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/5130/production/_98548702_gettyimages-104559594.jpg"
+            alt="Taj Mahal panoramic view"
+          />
+          <p class="img-caption">A panoramic view of the Taj Mahal — one of the most photographed monuments on Earth</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="content-section">
+    <div class="container">
+      <p class="section-tag">What Is It?</p>
+      <h2>An Immortal Symbol of Love</h2>
+      <p>
+        The Taj Mahal is a magnificent ivory-white marble mausoleum situated on the southern bank of the Yamuna River in Agra, India. Regarded as one of the finest examples of Mughal architecture — a seamless blend of Persian, Islamic, Ottoman Turkish, and Indian styles — it is widely considered the jewel of Muslim art in India and one of the universally admired masterpieces of the world's heritage.
+      </p>
+      <p>
+        It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his beloved wife Mumtaz Mahal, who died giving birth to their fourteenth child. Overcome with grief, Shah Jahan vowed to build the most beautiful tomb the world had ever seen — a promise he kept over the next twenty-one years.
+      </p>
+    </div>
+  </section>
+
+  <!-- LOCATION & HISTORY -->
+  <section class="content-section">
+    <div class="container">
+      <p class="section-tag">Location &amp; History</p>
+      <h2>Agra, Uttar Pradesh — 1632 to 1653</h2>
+      <p>
+        Located in Agra, Uttar Pradesh — approximately 200 km south of New Delhi — the Taj Mahal sits within a 17-hectare walled complex along the Yamuna River. Construction began in 1632 under the watchful eye of chief architect Ustad Ahmad Lahauri and was declared substantially complete by 1643, though finishing work continued until around 1653. At its height, the project employed over 20,000 artisans drawn from across Central Asia and India.
+      </p>
+      <p>
+        The main dome, rising to 73 metres, is flanked by four elegant minarets and surrounded by formal Charbagh gardens divided into quadrants by marble walkways and water channels — a symbolic representation of paradise as described in the Quran. The complex also includes a mosque and a jawab (guest house) that flank the main tomb, giving the structure perfect bilateral symmetry.
+      </p>
+    </div>
+  </section>
+
+  <!-- IMPORTANCE -->
+  <section class="content-section">
+    <div class="container">
+      <p class="section-tag">Historical Importance</p>
+      <h2>Why the World Remembers It</h2>
+      <p>
+        Designated a UNESCO World Heritage Site in 1983, the Taj Mahal is celebrated not only as an architectural triumph but also as a cultural emblem of India's rich Mughal heritage. Millions of visitors travel from every corner of the globe each year to witness a structure that has remained structurally and artistically intact for nearly four centuries, surviving wars, colonial rule, and the passage of empires.
+      </p>
+      <p>
+        Beyond its aesthetic splendour, the Taj Mahal represents the pinnacle of Mughal craftsmanship — its walls are inlaid with 28 types of precious and semi-precious stones including lapis lazuli, turquoise, jade, and carnelian sourced from as far as Tibet, Afghanistan, and Sri Lanka. The calligraphic inscriptions from the Quran that adorn its gateways were designed with subtle size variation to appear uniform to the human eye — a remarkable optical technique that speaks to the sophistication of its makers.
+      </p>
+    </div>
+  </section>
+
+  <!-- INTERESTING FACTS -->
+  <section class="facts-section">
+    <div class="container">
+      <p class="section-tag">Did You Know?</p>
+      <h2>Interesting Facts</h2>
+      <div class="facts-grid">
+        <div class="fact-card"><p>The construction involved over <strong>20,000 artisans</strong> and labourers from across India, Persia, the Ottoman Empire, and Europe.</p></div>
+        <div class="fact-card"><p>The white marble was transported from <strong>Makrana, Rajasthan</strong> — over 350 km away — using a fleet of more than 1,000 elephants.</p></div>
+        <div class="fact-card"><p>The four minarets are <strong>intentionally tilted slightly outward</strong> so that in the event of an earthquake they would fall away from the main tomb.</p></div>
+        <div class="fact-card"><p>The Taj Mahal <strong>changes colour</strong> throughout the day: pinkish at dawn, dazzling white at noon, and golden under the moon at night.</p></div>
+        <div class="fact-card"><p>Shah Jahan spent an estimated <strong>32 million rupees</strong> (equivalent to billions today) on the monument's construction.</p></div>
+        <div class="fact-card"><p>It was included in the <strong>New Seven Wonders of the World</strong> in 2007, receiving over 100 million votes globally.</p></div>
+        <div class="fact-card"><p>During World War II, the Archaeological Survey of India erected a <strong>scaffolding to camouflage</strong> the dome so enemy aircraft could not use it as a landmark.</p></div>
+        <div class="fact-card"><p>Shah Jahan was later <strong>deposed by his own son</strong> Aurangzeb and spent his final years imprisoned in Agra Fort — with a view of the Taj Mahal across the river.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>"Not a piece of architecture, as other buildings are, but the proud passions of an emperor's love wrought in living stones."</p>
+    <p style="opacity:.6; font-size:.88rem;">— Sir Edwin Arnold</p>
+    <hr/>
+    <p class="submitted-by">Submitted by &nbsp;·&nbsp; Sai Khokale</p>
+  </footer>
+
+</body>
+</html>
